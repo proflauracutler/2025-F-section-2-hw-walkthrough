@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>How to Survive a Dinosaur Attack</title>
+
+  <!-- Kid-friendly spooky-ish font -->
+  <link href="https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --jungle-dark: #073b1a;
+      --jungle-mid: #0d5424;
+      --jungle-light: #1f7a3a;
+      --leaf-highlight: #9cd160;
+      --sun-highlight: #ffcc33;
+      --text-main: #f4ffe6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Freckle Face", "Trebuchet MS", Verdana, sans-serif;
+      background: radial-gradient(circle at top, #0d5424 0, #073b1a 50%, #021309 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .page {
+      background: linear-gradient(135deg, rgba(13, 84, 36, 0.98), rgba(4, 40, 16, 0.98));
+      border-radius: 16px;
+      max-width: 900px;
+      width: 100%;
+      padding: 30px 24px 26px;
+      box-shadow:
+        0 0 18px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(0, 0, 0, 0.9);
+      border: 2px solid rgba(156, 209, 96, 0.4);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      color: var(--sun-highlight);
+      text-shadow:
+        0 0 6px rgba(0, 0, 0, 0.7),
+        0 0 18px rgba(156, 209, 96, 0.8);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: var(--leaf-highlight);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: rgba(3, 18, 9, 0.7);
+      border: 1px solid rgba(156, 209, 96, 0.4);
+    }
+
+    .content {
+      background: rgba(2, 19, 9, 0.8);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid rgba(0, 0, 0, 0.5);
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      color: var(--leaf-highlight);
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .intro {
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .intro strong {
+      color: var(--sun-highlight);
+    }
+
+    .tip-box {
+      background: linear-gradient(135deg, rgba(31, 122, 58, 0.9), rgba(7, 59, 26, 0.9));
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(156, 209, 96, 0.6);
+      font-size: 1rem;
+    }
+
+    .tip-box span {
+      color: var(--sun-highlight);
+    }
+
+    ul.steps {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    /* Rotate through cute dinosaur emojis */
+    ul.steps li {
+      --emoji: "🦕";
+      background: rgba(4, 40, 16, 0.9);
+      border-radius: 12px;
+      padding: 12px 12px 12px 40px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(156, 209, 96, 0.4);
+      position: relative;
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+
+    ul.steps li:nth-child(1)::before { content: "🦖"; }
+    ul.steps li:nth-child(2)::before { content: "🦕"; }
+    ul.steps li:nth-child(3)::before { content: "🦣"; }
+    ul.steps li:nth-child(4)::before { content: "🦖"; }
+    ul.steps li:nth-child(5)::before { content: "🦎"; }
+    ul.steps li:nth-child(6)::before { content: "🦕"; }
+    ul.steps li:nth-child(7)::before { content: "🦖"; }
+    ul.steps li:nth-child(8)::before { content: "🦕"; }
+    ul.steps li:nth-child(9)::before { content: "🦣"; }
+    ul.steps li:nth-child(10)::before { content: "🦎"; }
+
+    ul.steps li::before {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+    }
+
+    .step-title {
+      font-weight: bold;
+      color: var(--leaf-highlight);
+      display: block;
+      margin-bottom: 3px;
+      letter-spacing: 1px;
+      font-size: 1rem;
+    }
+
+    a {
+      color: var(--sun-highlight);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 204, 51, 0.7);
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .links {
+      margin-top: 18px;
+      font-size: 1rem;
+    }
+
+    .links p {
+      margin-bottom: 6px;
+    }
+
+    .links ul {
+      list-style: disc;
+      margin-left: 22px;
+      line-height: 1.4;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: rgba(244, 255, 230, 0.85);
+    }
+
+    .footer span {
+      color: var(--sun-highlight);
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 20px 16px;
+      }
+      h1 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="badge">Menu: <a href = "index.html">Home</a></div>
+    <h1>How to Survive a Dinosaur Attack</h1>
+    <p class="subtitle">Kid-Friendly Jungle Survival Guide 🦕🌿</p>
+
+    <div class="badge-row">
+      <div class="badge">Stay Calm</div>
+      <div class="badge">Think Smart</div>
+      <div class="badge">Move Safely</div>
+    </div>
+
+    <div class="content">
+      <h2>Step-by-Step Dino Safety</h2>
+
+      <p class="intro">
+        If giant <a href="https://en.wikipedia.org/wiki/Dinosaur" target="_blank" rel="noopener noreferrer">dinosaurs</a> ever stomp into your neighborhood,<br>
+        don’t panic! Follow these fun jungle rules and you’ll stay as safe as possible.<br>
+        Remember: <strong>brains beat teeth</strong>.
+      </p>
+
+      <div class="tip-box">
+        <span>Jungle Tip:</span> Practice these steps like a game so you remember them even if you’re scared.
+      </div>
+
+      <ul class="steps">
+        <li><span class="step-title">1. Freeze… Then Sneak</span> Stop and stay very still. Listen for stomps or growls. If the dino hasn’t seen you, duck behind something big and stay low.</li>
+        <li><span class="step-title">2. Don’t Act Like Lunch</span> Meat-eaters like a <a href="https://en.wikipedia.org/wiki/Tyrannosaurus" target="_blank">T. rex</a> chase things that run. Walk quick, don’t sprint.</li>
+        <li><span class="step-title">3. Hide, Don’t Stare</span> If you see a dino first, hide somewhere solid—behind a wall or inside a building.</li>
+        <li><span class="step-title">4. Use Your Ears & Nose</span> Listen for snapping branches and weird smells. Move away before you even see danger.</li>
+        <li><span class="step-title">5. Avoid the Crunchy Zones</span> Noisy leaves or glass make it easier to be found. Choose soft ground.</li>
+        <li><span class="step-title">6. Stay Away from Dino Snacks</span> Plant-eaters like <a href="https://en.wikipedia.org/wiki/Stegosaurus" target="_blank">Stegosaurus</a> are still huge and swingy. Keep distance.</li>
+        <li><span class="step-title">7. Watch the Pack Hunters</span> <a href="https://en.wikipedia.org/wiki/Velociraptor" target="_blank">Velociraptors</a> work in teams. If you see one… there may be more!</li>
+        <li><span class="step-title">8. Follow the Grown-Up Leader</span> Stick with adults or teachers. Groups stay safer.</li>
+        <li><span class="step-title">9. Signal for Help Safely</span> Call for help once hidden. Whisper if needed.</li>
+        <li><span class="step-title">10. Stay Put Until Safe</span> Wait until adults say it’s clear. Don’t rush out!</li>
+      </ul>
+
+      <div class="links">
+        <p>Learn more about real dinosaurs:</p>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Dinosaur" target="_blank">Dinosaur overview</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Tyrannosaurus" target="_blank">Tyrannosaurus rex</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Stegosaurus" target="_blank">Stegosaurus</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Velociraptor" target="_blank">Velociraptor</a></li>
+        </ul>
+      </div>
+
+      <p class="footer">
+        A spooky-fun pretend guide! Always listen to <span>trusted adults</span> in real emergencies.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

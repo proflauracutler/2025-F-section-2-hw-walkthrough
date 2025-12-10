@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jungle Snake Game</title>
+  <style>
+    :root {
+      --jungle-dark: #052810;
+      --jungle-mid: #0b4d23;
+      --jungle-light: #1f7a3a;
+      --leaf: #8fd36b;
+      --fruit: #ffd447;
+      --ui-text: #f4ffe6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b4d23 0, #052810 50%, #020c06 100%);
+      color: var(--ui-text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .game-wrapper {
+      background: linear-gradient(135deg, rgba(7, 59, 26, 0.96), rgba(3, 26, 13, 0.98));
+      border-radius: 18px;
+      padding: 20px 24px 24px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+      border: 2px solid rgba(143, 211, 107, 0.5);
+      max-width: 520px;
+      width: 100%;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: var(--fruit);
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      color: var(--leaf);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .score-box {
+      background: rgba(2, 19, 9, 0.8);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 211, 107, 0.6);
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .canvas-wrap {
+      background: radial-gradient(circle at top, #0f6832 0, #052810 70%);
+      border-radius: 14px;
+      padding: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.6);
+      margin-bottom: 10px;
+    }
+
+    canvas {
+      display: block;
+      background: repeating-linear-gradient(
+        45deg,
+        #09391a,
+        #09391a 10px,
+        #0e4b24 10px,
+        #0e4b24 20px
+      );
+      border-radius: 10px;
+      border: 2px solid rgba(143, 211, 107, 0.8);
+    }
+
+    .btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 211, 107, 0.7);
+      background: linear-gradient(135deg, #1f7a3a, #0b4d23);
+      color: var(--ui-text);
+      cursor: pointer;
+    }
+
+    .status {
+      text-align: center;
+      margin-top: 8px;
+      color: var(--fruit);
+      text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+      height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-wrapper">
+    <h1>Jungle Snake</h1>
+    <div class="subtitle">Eat fruit before it moves! 🐍🍍</div>
+
+    <div class="top-bar">
+      <div class="score-box">Score: <span id="score">0</span></div>
+      Speed:
+      <input id="speed" type="range" min="3" max="15" value="7" />
+      <span id="speedValue">7</span>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="game" width="400" height="400"></canvas>
+    </div>
+
+    <button class="btn" id="restartBtn">Restart</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+
+    const scoreEl = document.getElementById("score");
+    const statusEl = document.getElementById("status");
+    const speedSlider = document.getElementById("speed");
+    const speedValueEl = document.getElementById("speedValue");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const tileCount = 20;
+    const tileSize = canvas.width / tileCount;
+
+    let snake = [];
+    let headX, headY;
+    let velocityX, velocityY;
+    let foodX, foodY;
+    let score;
+    let tailLength;
+    let gameOver;
+    let speed;
+    let lastTime = 0;
+
+    // FOOD TIMER UPDATE
+    let foodTimer = 0;
+    const FOOD_MOVE_INTERVAL = 5; // seconds
+
+    function initGame() {
+      headX = 10;
+      headY = 10;
+      snake = [];
+      tailLength = 3;
+      velocityX = 1;
+      velocityY = 0;
+      score = 0;
+      gameOver = false;
+      scoreEl.textContent = score;
+      statusEl.textContent = "";
+      placeFood();
+    }
+
+    function placeFood() {
+      foodX = Math.floor(Math.random() * tileCount);
+      foodY = Math.floor(Math.random() * tileCount);
+
+      // Reset timer when new food appears
+      foodTimer = 0; // FOOD TIMER UPDATE
+    }
+
+    function update(deltaTime) {
+      if (gameOver) return;
+
+      foodTimer += deltaTime; // FOOD TIMER UPDATE
+
+      // Move food automatically every 5 seconds
+      if (foodTimer >= FOOD_MOVE_INTERVAL) {
+        placeFood(); // FOOD TIMER UPDATE
+      }
+
+      const secondsPerMove = 1 / speed;
+      update.timeAccum = (update.timeAccum || 0) + deltaTime;
+
+      if (update.timeAccum < secondsPerMove) return;
+      update.timeAccum -= secondsPerMove;
+
+      headX += velocityX;
+      headY += velocityY;
+
+      // Wall collision
+      if (headX < 0 || headX >= tileCount || headY < 0 || headY >= tileCount) {
+        endGame();
+        return;
+      }
+
+      snake.push({ x: headX, y: headY });
+      while (snake.length > tailLength) snake.shift();
+
+      // Self collision
+      for (let i = 0; i < snake.length - 1; i++) {
+        if (snake[i].x === headX && snake[i].y === headY) {
+          endGame();
+          return;
+        }
+      }
+
+      // Food collision
+      if (headX === foodX && headY === foodY) {
+        tailLength++;
+        score++;
+        scoreEl.textContent = score;
+
+        placeFood(); // resets the timer as well
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = "#06331a";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw food
+      ctx.fillStyle = "#ffd447";
+      ctx.beginPath();
+      ctx.arc(
+        foodX * tileSize + tileSize / 2,
+        foodY * tileSize + tileSize / 2,
+        tileSize / 3,
+        0,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      // Draw snake
+      for (let i = 0; i < snake.length; i++) {
+        ctx.fillStyle = i === snake.length - 1 ? "#8fd36b" : "#1f7a3a";
+        ctx.fillRect(
+          snake[i].x * tileSize + 1,
+          snake[i].y * tileSize + 1,
+          tileSize - 2,
+          tileSize - 2
+        );
+      }
+
+      if (gameOver) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#ffd447";
+        ctx.font = "bold 32px system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText("Game Over!", canvas.width / 2, canvas.height / 2 - 10);
+      }
+    }
+
+    function endGame() {
+      gameOver = true;
+      statusEl.textContent = "The jungle got you! 🐍";
+      update.timeAccum = 0;
+    }
+
+    function gameLoop(timestamp) {
+      if (!lastTime) lastTime = timestamp;
+      const delta = (timestamp - lastTime) / 1000;
+      lastTime = timestamp;
+
+      update(delta);
+      draw();
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    function setSpeedFromSlider() {
+      speed = Number(speedSlider.value);
+      speedValueEl.textContent = speed;
+    }
+
+    function restartGame() {
+      initGame();
+      lastTime = performance.now();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if (key === " " && gameOver) restartGame();
+
+      let vx = velocityX,
+        vy = velocityY;
+
+      if (key === "arrowup" || key === "w") {
+        vx = 0; vy = -1;
+      } else if (key === "arrowdown" || key === "s") {
+        vx = 0; vy = 1;
+      } else if (key === "arrowleft" || key === "a") {
+        vx = -1; vy = 0;
+      } else if (key === "arrowright" || key === "d") {
+        vx = 1; vy = 0;
+      } else return;
+
+      // Prevent reversing
+      if (snake.length > 1) {
+        if (vx === -velocityX && vy === -velocityY) return;
+      }
+
+      velocityX = vx;
+      velocityY = vy;
+    });
+
+    restartBtn.addEventListener("click", restartGame);
+    speedSlider.addEventListener("input", setSpeedFromSlider);
+
+    setSpeedFromSlider();
+    initGame();
+    requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
